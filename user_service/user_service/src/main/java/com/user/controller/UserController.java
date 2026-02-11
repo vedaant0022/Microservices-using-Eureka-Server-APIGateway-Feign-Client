@@ -1,6 +1,7 @@
 package com.user.controller;
 
 import com.user.entity.User;
+import com.user.service.ContactService;
 import com.user.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,16 +20,18 @@ public class UserController {
     @Autowired
     private UserService userService;
 
+//    @Autowired
+//    private RestTemplate restTemplate;
     @Autowired
-    private RestTemplate restTemplate;
+    private ContactService contactService;
 
     @GetMapping("/{userId}")
     public User getUser(@PathVariable("userId") Long userId) {
 
         User user = this.userService.getUser(userId);
 
-        List contacts = this.restTemplate.getForObject("http://contact-service/contact/user/" + user.getUserId(), List.class);
-
+//        List contacts = this.restTemplate.getForObject("http://contact-service/contact/user/" + user.getUserId(), List.class);
+        List contacts = contactService.getContactsOfUser(user.getUserId());
 
         user.setContacts(contacts);
         return user;
